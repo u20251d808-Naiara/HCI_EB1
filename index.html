@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Salud al Día: plataforma de acceso a consultas médicas preventivas, campañas familiares y atención guiada en Perú.">
+  <title>Salud al Día — Atención Primaria Preventiva</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Encabezado común -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#citas" class="brand" id="brand-home" aria-label="Salud al Día, ir a Citas médicas">
+        <svg class="brand-logo" width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#00685F"/>
+          <path d="M24 38.5C24 38.5 10 30.2 10 19.8C10 15.1 13.7 11.5 18.2 11.5C20.9 11.5 23.1 12.9 24 14.9C24.9 12.9 27.1 11.5 29.8 11.5C34.3 11.5 38 15.1 38 19.8C38 30.2 24 38.5 24 38.5Z" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M13 24H18.5L21 18.5L24.5 29L27.5 21.5L30 24H35" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Salud al Día</span>
+          <span class="brand-tagline">Red de Atención Primaria</span>
+        </div>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-link active" data-section="citas" aria-current="page">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
+                <path d="M8 2V6M16 2V6M3 10H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Citas médicas</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" data-section="campanas">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L4 7V12C4 16.9 7.4 21.3 12 22.5C16.6 21.3 20 16.9 20 12V7L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9 12H15M12 9V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Campañas</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" data-section="atencion-guiada">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                <path d="M9.5 9.5C9.5 8.1 10.6 7 12 7C13.4 7 14.5 8.1 14.5 9.5C14.5 10.7 13.7 11.4 12.6 11.9C12.2 12.1 12 12.5 12 13V14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="17" r="1" fill="currentColor"/>
+              </svg>
+              <span>Atención guiada</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    <!-- ========================================================= -->
+    <!-- INTERFAZ 1: CITAS MÉDICAS (SEGMENTO 1)                    -->
+    <!-- ========================================================= -->
+    <section id="citas" class="app-section active" aria-labelledby="citas-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Consultas preventivas</span>
+            <h1 id="citas-title">Encuentra tu próxima cita médica</h1>
+            <p class="section-subtitle">Compara costos en soles, tiempos de traslado y espera antes de reservar.</p>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Zona central izquierda -->
+          <div class="main-column">
+            <!-- Filtros -->
+            <form id="citas-filter-form" class="card filter-card" aria-label="Filtros de búsqueda de citas" novalidate>
+              <div class="filter-grid">
+                <div class="form-group">
+                  <label for="filtro-especialidad">Especialidad</label>
+                  <select id="filtro-especialidad" name="especialidad">
+                    <option value="Medicina general">Medicina general</option>
+                    <option value="Nutrición preventiva">Nutrición preventiva</option>
+                    <option value="Odontología preventiva">Odontología preventiva</option>
+                    <option value="Todas">Todas las especialidades</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="filtro-sede">Sede</label>
+                  <select id="filtro-sede" name="sede">
+                    <option value="Todas">Todas las sedes</option>
+                    <option value="San Miguel">San Miguel</option>
+                    <option value="Chorrillos">Chorrillos</option>
+                    <option value="Jesús María">Jesús María</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="filtro-fecha">Fecha</label>
+                  <input type="date" id="filtro-fecha" name="fecha" value="2026-12-16" min="2026-12-14" max="2027-03-31">
+                </div>
+
+                <div class="form-group">
+                  <label for="filtro-horario">Horario</label>
+                  <select id="filtro-horario" name="horario">
+                    <option value="Todos">Cualquier horario</option>
+                    <option value="09:00">Mañana — 09:00</option>
+                    <option value="11:00">Mañana — 11:00</option>
+                    <option value="15:00">Tarde — 15:00</option>
+                    <option value="17:00">Tarde — 17:00</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="filter-actions">
+                <div id="citas-active-summary" class="active-summary" aria-live="polite"></div>
+                <div class="button-row">
+                  <button type="button" class="btn btn-outline" id="btn-limpiar-citas">Restablecer</button>
+                  <button type="submit" class="btn btn-primary" id="btn-buscar-citas">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                      <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>Buscar citas</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Tarjetas de centros médicos -->
+            <div class="results-header">
+              <h2 class="subsection-title">Centros médicos disponibles</h2>
+              <span id="citas-count" class="count-pill" aria-live="polite">2 centros encontrados</span>
+            </div>
+
+            <div id="centros-grid" class="cards-grid two-col" aria-live="polite">
+              <!-- Renderizado dinámico con Centro San José y Centro Vida por defecto -->
+            </div>
+
+            <!-- Botón Comparar centros -->
+            <div class="compare-bar">
+              <button type="button" class="btn btn-secondary" id="btn-comparar-centros">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 6H14M4 12H10M4 18H14M17 6V18M17 6L14 9M17 6L20 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Comparar centros</span>
+              </button>
+              <span class="helper-text">Revisa costo, traslado y espera lado a lado antes de decidir.</span>
+            </div>
+
+            <!-- Sección inferior: Mis reservas -->
+            <section class="card reservas-section" aria-labelledby="mis-reservas-title">
+              <div class="reservas-header">
+                <div>
+                  <h2 id="mis-reservas-title" class="subsection-title">Mis reservas</h2>
+                  <p class="muted-text">Confirmación inmediata. El sistema evita reservas duplicadas en el mismo horario.</p>
+                </div>
+                <span id="reservas-badge" class="badge badge-accent">0 activas</span>
+              </div>
+              <div id="mis-reservas-list" class="reservas-list" aria-live="polite">
+                <!-- Renderizado dinámico -->
+              </div>
+            </section>
+          </div>
+
+          <!-- Panel lateral derecho: IA simulada -->
+          <aside class="ai-panel card" id="ai-citas-panel" aria-labelledby="ai-citas-title">
+            <div class="ai-header">
+              <div class="ai-title-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2L14.6 8.4L21 11L14.6 13.6L12 20L9.4 13.6L3 11L9.4 8.4L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <h2 id="ai-citas-title">Centro recomendado</h2>
+              </div>
+              <span class="ai-badge">IA simulada</span>
+            </div>
+
+            <div id="ai-citas-body" class="ai-body" aria-live="polite">
+              <!-- Renderizado dinámico -->
+            </div>
+
+            <!-- Panel desplegable para cambiar preferencias -->
+            <div id="ai-citas-prefs" class="ai-subpanel hidden">
+              <label for="ai-prioridad-select">¿Qué priorizas en tu recomendación?</label>
+              <select id="ai-prioridad-select">
+                <option value="equilibrado">Mejor equilibrio general</option>
+                <option value="costo">Menor costo (S/)</option>
+                <option value="traslado">Menor tiempo de traslado</option>
+                <option value="espera">Menor tiempo de espera</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm full-width" id="btn-aplicar-preferencias">
+                Aplicar preferencia
+              </button>
+            </div>
+
+            <div id="ai-citas-motivo" class="ai-reason-box hidden" aria-live="polite"></div>
+
+            <div class="ai-actions" id="ai-citas-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-ver-motivo">Ver motivo</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-cambiar-preferencias">Cambiar preferencias</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-descartar-ai-citas">Descartar</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- INTERFAZ 2: CAMPAÑAS MÉDICAS (SEGMENTO 2)                 -->
+    <!-- ========================================================= -->
+    <section id="campanas" class="app-section" aria-labelledby="campanas-title" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Padres de familia y cuidadores</span>
+            <h1 id="campanas-title">Cuida la salud de tu familia</h1>
+            <p class="section-subtitle">Consulta campañas verificadas, requisitos claros y cupos actualizados antes de asistir.</p>
+          </div>
+          <span class="demo-pill" role="note">Información de demostración</span>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Zona central izquierda -->
+          <div class="main-column">
+            <!-- Filtros -->
+            <form id="campanas-filter-form" class="card filter-card" aria-label="Filtros de campañas médicas" novalidate>
+              <div class="filter-grid three-col">
+                <div class="form-group">
+                  <label for="filtro-edad">Edad del familiar (años)</label>
+                  <input
+                    type="number"
+                    id="filtro-edad"
+                    name="edad"
+                    min="0"
+                    max="110"
+                    placeholder="Ej. 8"
+                    value="8"
+                  >
+                  <span id="edad-error" class="field-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="filtro-distrito">Distrito</label>
+                  <select id="filtro-distrito" name="distrito">
+                    <option value="Todos">Todos los distritos</option>
+                    <option value="San Miguel">San Miguel</option>
+                    <option value="Chorrillos">Chorrillos</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="filtro-fecha-campana">Fecha</label>
+                  <select id="filtro-fecha-campana" name="fecha">
+                    <option value="Todas">Todas las fechas (dic. 2026)</option>
+                    <option value="2026-12-20">20 de diciembre de 2026</option>
+                    <option value="2026-12-22">22 de diciembre de 2026</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="filter-actions">
+                <div id="campanas-active-summary" class="active-summary" aria-live="polite"></div>
+                <div class="button-row">
+                  <button type="button" class="btn btn-outline" id="btn-limpiar-campanas">Ver todas</button>
+                  <button type="submit" class="btn btn-primary" id="btn-buscar-campanas">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                      <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>Buscar campañas</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Calendario horizontal interactivo -->
+            <div class="card calendar-card" aria-label="Calendario horizontal de campañas médicas">
+              <div class="calendar-header">
+                <h2 class="subsection-title">Calendario de campañas — Diciembre 2026</h2>
+                <span class="helper-text">Selecciona un día resaltado para filtrar</span>
+              </div>
+              <div id="calendar-strip" class="calendar-strip" role="group" aria-label="Días de diciembre 2026">
+                <!-- Renderizado dinámico -->
+              </div>
+            </div>
+
+            <!-- Tarjetas de campañas -->
+            <div class="results-header">
+              <h2 class="subsection-title">Campañas vigentes</h2>
+              <span id="campanas-count" class="count-pill" aria-live="polite">2 campañas disponibles</span>
+            </div>
+
+            <div id="campanas-grid" class="cards-grid two-col" aria-live="polite">
+              <!-- Renderizado dinámico con Vacunación infantil y Salud familiar -->
+            </div>
+          </div>
+
+          <!-- Panel lateral derecho: IA simulada -->
+          <aside class="ai-panel card" id="ai-campanas-panel" aria-labelledby="ai-campanas-title">
+            <div class="ai-header">
+              <div class="ai-title-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2L14.6 8.4L21 11L14.6 13.6L12 20L9.4 13.6L3 11L9.4 8.4L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <h2 id="ai-campanas-title">Para tu familia</h2>
+              </div>
+              <span class="ai-badge">IA simulada</span>
+            </div>
+
+            <div id="ai-campanas-body" class="ai-body" aria-live="polite">
+              <!-- Renderizado dinámico -->
+            </div>
+
+            <!-- Editor rápido de edad -->
+            <div id="ai-edad-editor" class="ai-subpanel hidden">
+              <label for="ai-edad-input">Ingresa la edad del familiar (0 a 110 años)</label>
+              <input type="number" id="ai-edad-input" min="0" max="110" value="8">
+              <button type="button" class="btn btn-primary btn-sm full-width" id="btn-guardar-ai-edad">
+                Actualizar recomendación
+              </button>
+            </div>
+
+            <div class="ai-actions" id="ai-campanas-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-ver-campana-ai">Ver campaña</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-modificar-edad-ai">Modificar edad</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-descartar-ai-campanas">Descartar</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- INTERFAZ 3: ATENCIÓN GUIADA (SEGMENTO 3)                  -->
+    <!-- ========================================================= -->
+    <section id="atencion-guiada" class="app-section" aria-labelledby="guiada-title" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Reserva sencilla paso a paso</span>
+            <h1 id="guiada-title">Te ayudamos a reservar tu cita</h1>
+            <p class="section-subtitle">Avanza a tu ritmo con texto claro, opciones grandes y apoyo por voz o texto.</p>
+          </div>
+        </div>
+
+        <!-- Barra superior de accesibilidad -->
+        <div class="accessibility-bar card" role="region" aria-label="Herramientas de accesibilidad visual y lectura">
+          <span class="a11y-label">Accesibilidad:</span>
+          <div class="a11y-controls">
+            <button type="button" class="btn btn-outline btn-a11y" id="btn-font-inc" aria-label="Aumentar tamaño de texto">A+</button>
+            <button type="button" class="btn btn-outline btn-a11y" id="btn-font-dec" aria-label="Disminuir tamaño de texto">A-</button>
+            <button type="button" class="btn btn-outline btn-a11y" id="btn-high-contrast" aria-pressed="false">Alto contraste</button>
+            <button type="button" class="btn btn-primary btn-a11y" id="btn-escuchar" aria-pressed="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M15.5 8.5C16.8 9.8 16.8 14.2 15.5 15.5M18.5 5.5C21.2 8.2 21.2 15.8 18.5 18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Escuchar</span>
+            </button>
+          </div>
+          <span id="a11y-status" class="a11y-status" aria-live="polite">Tamaño normal</span>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Zona central izquierda: Wizard 3 pasos -->
+          <div class="main-column">
+            <div class="card wizard-card">
+              <!-- Indicador de progreso de 3 pasos -->
+              <ol class="stepper" aria-label="Progreso de la reserva">
+                <li class="step-item active" data-step="1" aria-current="step">
+                  <span class="step-circle">1</span>
+                  <span class="step-label">Servicio</span>
+                </li>
+                <li class="step-item" data-step="2">
+                  <span class="step-circle">2</span>
+                  <span class="step-label">Sede y horario</span>
+                </li>
+                <li class="step-item" data-step="3">
+                  <span class="step-circle">3</span>
+                  <span class="step-label">Confirmación</span>
+                </li>
+              </ol>
+
+              <!-- PASO 1 -->
+              <div class="wizard-step active" id="wizard-step-1" data-step-panel="1">
+                <h2 class="wizard-question">¿Qué servicio necesitas?</h2>
+                <p class="muted-text">Toca o haz clic en una opción para continuar.</p>
+
+                <div class="service-options" role="radiogroup" aria-label="Tipo de servicio médico">
+                  <button type="button" class="service-card" data-service="Consulta médica" data-cost="30" aria-pressed="false">
+                    <span class="service-icon" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <path d="M6 4V10C6 13.3 8.7 16 12 16C15.3 16 18 13.3 18 10V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 16V19C12 20.7 13.3 22 15 22C16.7 22 18 20.7 18 19V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="18" cy="14" r="2" stroke="currentColor" stroke-width="2"/>
+                      </svg>
+                    </span>
+                    <span class="service-content">
+                      <strong>Consulta médica</strong>
+                      <span>Atención general con un médico para revisar tu salud. Costo referencial: S/ 30.</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="service-card" data-service="Chequeo preventivo" data-cost="45" aria-pressed="false">
+                    <span class="service-icon" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 21C12 21 4 15.5 4 9.5C4 6.5 6.4 4 9.2 4C10.9 4 12 5.1 12 5.1C12 5.1 13.1 4 14.8 4C17.6 4 20 6.5 20 9.5C20 15.5 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M8 11.5H10.5L12 9L13.5 14L15 11.5H16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    <span class="service-content">
+                      <strong>Chequeo preventivo</strong>
+                      <span>Control de presión, glucosa y evaluación preventiva rápida. Costo referencial: S/ 45.</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="service-card" data-service="Taller de bienestar" data-cost="0" aria-pressed="false">
+                    <span class="service-icon" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="7" r="3" stroke="currentColor" stroke-width="2"/>
+                        <path d="M6 20V18C6 15.8 7.8 14 10 14H14C16.2 14 18 15.8 18 18V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M3 11H6M18 11H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <span class="service-content">
+                      <strong>Taller de bienestar</strong>
+                      <span>Actividades grupales de movimiento, memoria y alimentación saludable. Gratuito (S/ 0).</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- PASO 2 -->
+              <div class="wizard-step" id="wizard-step-2" data-step-panel="2" hidden>
+                <h2 class="wizard-question">Elige tu sede, fecha y horario</h2>
+                <p class="muted-text">Todos los datos pueden modificarse antes de confirmar.</p>
+
+                <div class="guided-form">
+                  <div class="form-group">
+                    <label for="guiada-sede">1. Selecciona el centro médico</label>
+                    <select id="guiada-sede" class="input-lg">
+                      <option value="Centro San José (San Miguel)">Centro San José — San Miguel</option>
+                      <option value="Centro Vida (Chorrillos)">Centro Vida — Chorrillos</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="guiada-fecha">2. Elige la fecha</label>
+                    <input type="date" id="guiada-fecha" class="input-lg" value="2026-12-17" min="2026-12-14" max="2027-03-31">
+                  </div>
+
+                  <div class="form-group">
+                    <span class="label-text">3. Elige el horario disponible</span>
+                    <div class="time-slots" id="guiada-horarios" role="radiogroup" aria-label="Horarios disponibles">
+                      <button type="button" class="slot-btn" data-time="09:00" aria-pressed="false">09:00 a. m.</button>
+                      <button type="button" class="slot-btn" data-time="10:30" aria-pressed="false">10:30 a. m.</button>
+                      <button type="button" class="slot-btn" data-time="15:00" aria-pressed="false">03:00 p. m.</button>
+                      <button type="button" class="slot-btn" data-time="16:30" aria-pressed="false">04:30 p. m.</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PASO 3 -->
+              <div class="wizard-step" id="wizard-step-3" data-step-panel="3" hidden>
+                <h2 class="wizard-question">Revisa y confirma tu reserva</h2>
+                <p class="muted-text">Verifica que todos los datos sean correctos. Si deseas cambiar algo, pulsa Anterior.</p>
+
+                <div id="guiada-resumen" class="summary-box" aria-live="polite">
+                  <!-- Renderizado dinámico -->
+                </div>
+
+                <div class="form-group">
+                  <label for="guiada-nombre">Tu nombre o apodo (referencial para el turno)</label>
+                  <input type="text" id="guiada-nombre" class="input-lg" placeholder="Ej. Rosa María" maxlength="60">
+                  <span class="helper-text">Solo se usa en esta demostración; no ingreses DNI ni datos clínicos sensibles.</span>
+                </div>
+
+                <div id="guiada-confirm-banner" class="success-banner hidden" role="status" aria-live="polite"></div>
+              </div>
+
+              <!-- Error de paso -->
+              <div id="wizard-error" class="inline-alert hidden" role="alert"></div>
+
+              <!-- Controles de navegación del wizard -->
+              <div class="wizard-actions">
+                <button type="button" class="btn btn-outline" id="btn-wizard-prev" disabled>Anterior</button>
+                <div class="button-row">
+                  <button type="button" class="btn btn-ghost" id="btn-wizard-cancel">Cancelar</button>
+                  <button type="button" class="btn btn-primary" id="btn-wizard-next">Continuar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel lateral derecho: Asistente virtual IA simulada -->
+          <aside class="ai-panel card" id="ai-guiada-panel" aria-labelledby="ai-guiada-title">
+            <div class="ai-header">
+              <div class="ai-title-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2L14.6 8.4L21 11L14.6 13.6L12 20L9.4 13.6L3 11L9.4 8.4L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <h2 id="ai-guiada-title">Asistente virtual</h2>
+              </div>
+              <span class="ai-badge">IA simulada</span>
+            </div>
+
+            <p class="assistant-greeting">¿En qué puedo ayudarte?</p>
+            <p class="assistant-disclaimer">Te oriento sobre servicios, horarios y pasos de reserva. No realizo diagnósticos médicos.</p>
+
+            <div id="assistant-chat" class="chat-log" role="log" aria-live="polite" aria-label="Conversación con el asistente virtual">
+              <div class="chat-msg bot">
+                Hola. Estoy aquí para acompañarte paso a paso. Puedes pulsar <strong>Hablar</strong> o escribir tu consulta abajo.
+              </div>
+            </div>
+
+            <div class="voice-row">
+              <button type="button" class="btn btn-primary full-width" id="btn-hablar" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="9" y="2" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2"/>
+                  <path d="M5 10V11C5 14.9 8.1 18 12 18C15.9 18 19 14.9 19 11V10M12 18V22M8 22H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Hablar</span>
+              </button>
+            </div>
+
+            <form id="assistant-form" class="assistant-form" novalidate>
+              <label for="assistant-input" class="sr-only">Escribe tu consulta</label>
+              <input
+                type="text"
+                id="assistant-input"
+                placeholder="Escribe tu consulta"
+                autocomplete="off"
+              >
+              <button type="submit" class="btn btn-secondary" id="btn-enviar-consulta">Enviar</button>
+            </form>
+
+            <div class="ai-actions stacked">
+              <button type="button" class="btn btn-outline btn-sm full-width" id="btn-repetir-instruccion">
+                Repetir instrucción
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm full-width" id="btn-continuar-manual">
+                Continuar manualmente
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p><strong>Salud al Día</strong> — Red de Centros de Atención Primaria (Perú). Plataforma de demostración académica.</p>
+      <p class="muted-text">Precios referenciales en Soles (S/). No almacena información médica personal real.</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL REUTILIZABLE (Comparador, Reserva, Requisitos, etc.)-->
+  <!-- ========================================================= -->
+  <div id="app-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog card">
+      <div class="modal-header">
+        <h2 id="modal-title">Detalles</h2>
+        <button type="button" class="icon-close" id="modal-close" aria-label="Cerrar ventana">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast accesible -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
